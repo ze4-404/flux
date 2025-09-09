@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/icon.png') }}">
     <script src="{{ url_for('static', filename='js/form_proj.js') }}" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 </head>
 <body>
     <div id="main_page">
@@ -38,78 +39,80 @@
                  alt="" aria-hidden="true">
         </div>
 
-        <!-- Labels -->
-        <label class="field-label field-label--category-top" for="select-category">Project Category</label>
-        <label class="field-label field-label--tokens-amount"   for="input-amount-tokens">Tokens for Sale</label>
-        <label class="field-label field-label--token-price" for="input-token-price">Price Per Token</label>
-        <div   class="field-label field-label--min-cap">Minimum Soft Cap</div>
-        <div   class="field-label field-label--trust-security">Trust & Security Factors</div>
-        <div   class="security-hint">(select all that apply to build investor trust)</div>
-        <label class="field-label field-label--duration" for="input-duration">Tokensale Duration</label>
+        <div class="form-stack">
+            <!-- Labels -->
+            <label class="field-label field-label--category-top" for="select-category">Project Category</label>
+            <label class="field-label field-label--tokens-amount"   for="input-amount-tokens">Tokens for Sale</label>
+            <label class="field-label field-label--token-price" for="input-token-price">Price Per Token</label>
+            <div   class="field-label field-label--min-cap">Minimum Soft Cap</div>
+            <div   class="field-label field-label--trust-security">Trust & Security Factors</div>
+            <div   class="security-hint">(select all that apply to build investor trust)</div>
+            <label class="field-label field-label--duration" for="input-duration">Tokensale Duration</label>
 
-        <!-- Inputs -->
-        <div class="dropdown dropdown--category-top">
-            <button type="button" class="dropdown-btn placeholder" id="cat-btn">Select a category</button>
-            <ul class="dropdown-menu" id="cat-menu" role="listbox">
-                <li data-value="DeFi" role="option">DeFi</li>
-                <li data-value="NFT" role="option">NFT</li>
-                <li data-value="GameFi" role="option">GameFi</li>
-                <li data-value="Infrastructure" role="option">Infrastructure</li>
-                <li data-value="Social" role="option">Social</li>
-                <li data-value="Other" role="option">Other</li>
-                <li data-value="Any" role="option">Any</li>
-            </ul>
-            <select id="select-category" name="category" required hidden>
-                <option value="" selected></option>
-                <option>DeFi</option>
-                <option>NFT</option>
-                <option>GameFi</option>
-                <option>Infrastructure</option>
-                <option>Social</option>
-                <option>Other</option>
-                <option>Any</option>
-            </select>
+            <!-- Inputs -->
+            <div class="dropdown dropdown--category-top">
+                <button type="button" class="dropdown-btn placeholder" id="cat-btn">Select a category</button>
+                <ul class="dropdown-menu" id="cat-menu" role="listbox">
+                    <li data-value="DeFi" role="option">DeFi</li>
+                    <li data-value="NFT" role="option">NFT</li>
+                    <li data-value="GameFi" role="option">GameFi</li>
+                    <li data-value="Infrastructure" role="option">Infrastructure</li>
+                    <li data-value="Social" role="option">Social</li>
+                    <li data-value="Other" role="option">Other</li>
+                    <li data-value="Any" role="option">Any</li>
+                </ul>
+                <select id="select-category" name="category" required hidden>
+                    <option value="" selected></option>
+                    <option>DeFi</option>
+                    <option>NFT</option>
+                    <option>GameFi</option>
+                    <option>Infrastructure</option>
+                    <option>Social</option>
+                    <option>Other</option>
+                    <option>Any</option>
+                </select>
+            </div>
+
+            <input  id="input-amount-tokens" class="input-field"  type="number" min="0" step="any" placeholder="Total num. of tokens available." />
+            <input  id="input-token-price" class="input-field"  type="number" min="0" step="any" placeholder="Price per token in USD" />
+            <input  id="input-min-cap" class="input-field"  type="number" min="0" step="any" placeholder="Min. amount in USD for tokensale" />
+
+            <div class="dropdown dropdown--duration">
+                <button type="button" class="dropdown-btn placeholder" id="dur-btn">Select Duration</button>
+                <ul class="dropdown-menu" id="dur-menu" role="listbox">
+                    <li data-value="Up to 7 days" role="option">Up to 7 days</li>
+                    <li data-value="Up to 14 days" role="option">Up to 14 days</li>
+                    <li data-value="Up to 30 days" role="option">Up to 30 days</li>
+                    <li data-value="Any" role="option">Any</li>
+                </ul>
+                <select id="input-duration" name="duration" required hidden>
+                    <option value="" selected></option>
+                    <option>Up to 7 days</option>
+                    <option>Up to 14 days</option>
+                    <option>Up to 30 days</option>
+                    <option>Any</option>
+                </select>
+            </div>
+
+
+            <!-- Requirements -->
+            <label class="requirement-item requirement-item--a">
+                <input type="checkbox" id="req-audited" />
+                <span class="requirement-text">Audited smart contracts only.</span>
+            </label>
+
+            <label class="requirement-item requirement-item--b">
+                <input type="checkbox" id="req-oss" />
+                <span class="requirement-text">Open-source projects only.</span>
+            </label>
+
+            <label class="requirement-item requirement-item--c">
+                <input type="checkbox" id="req-doxxed" />
+                <span class="requirement-text">Pubic (doxxed) team only.</span>
+            </label>
+
+            <button id="create-btn" class="glow-btn">Create Request</button>
         </div>
-
-        <input  id="input-amount-tokens" class="input-field"  type="number" min="0" step="any" placeholder="Total num. of tokens available." />
-        <input  id="input-token-price" class="input-field"  type="number" min="0" step="any" placeholder="Price per token in USD" />
-        <input  id="input-min-cap" class="input-field"  type="number" min="0" step="any" placeholder="Min. amount in USD for tokensale" />
-
-        <div class="dropdown dropdown--duration">
-            <button type="button" class="dropdown-btn placeholder" id="dur-btn">Select Duration</button>
-            <ul class="dropdown-menu" id="dur-menu" role="listbox">
-                <li data-value="Up to 7 days" role="option">Up to 7 days</li>
-                <li data-value="Up to 14 days" role="option">Up to 14 days</li>
-                <li data-value="Up to 30 days" role="option">Up to 30 days</li>
-                <li data-value="Any" role="option">Any</li>
-            </ul>
-            <select id="input-duration" name="duration" required hidden>
-                <option value="" selected></option>
-                <option>Up to 7 days</option>
-                <option>Up to 14 days</option>
-                <option>Up to 30 days</option>
-                <option>Any</option>
-            </select>
-        </div>
-
-
-        <!-- Requirements -->
-        <label class="requirement-item requirement-item--a">
-            <input type="checkbox" id="req-audited" />
-            <span class="requirement-text">Audited smart contracts only.</span>
-        </label>
-
-        <label class="requirement-item requirement-item--b">
-            <input type="checkbox" id="req-oss" />
-            <span class="requirement-text">Open-source projects only.</span>
-        </label>
-
-        <label class="requirement-item requirement-item--c">
-            <input type="checkbox" id="req-doxxed" />
-            <span class="requirement-text">Pubic (doxxed) team only.</span>
-        </label>
-
-        <button id="create-btn" class="glow-btn">Create Request</button>
     </div>
 </body>
 </html>

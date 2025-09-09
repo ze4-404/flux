@@ -35,7 +35,10 @@
         <div class="carousel">
             <div class="carousel-track">
                 <div class="form-card">
-                    <img class="card-bg" src="{{ url_for('static', filename='img/CardBackground.svg') }}" alt="" aria-hidden="true">
+                    <picture class="card-bg" aria-hidden="true">
+                        <source srcset="{{ url_for('static', filename='img/CardBackgroundVertical.svg') }}" media="(max-width: 900px), (max-aspect-ratio: 3/4)">
+                        <img src="{{ url_for('static', filename='img/CardBackground.svg') }}" alt="">
+                    </picture>
 
                     <p class="counter">01/03</p>
 
@@ -80,7 +83,10 @@
                 </div>
 
                 <div class="form-card">
-                    <img class="card-bg" src="{{ url_for('static', filename='img/CardBackground.svg') }}" alt="" aria-hidden="true">
+                    <picture class="card-bg" aria-hidden="true">
+                        <source srcset="{{ url_for('static', filename='img/CardBackgroundVertical.svg') }}" media="(max-width: 900px), (max-aspect-ratio: 3/4)">
+                        <img src="{{ url_for('static', filename='img/CardBackground.svg') }}" alt="">
+                    </picture>
 
                     <p class="counter">02/03</p>
 
@@ -120,7 +126,10 @@
                 </div>
 
                 <div class="form-card">
-                    <img class="card-bg" src="{{ url_for('static', filename='img/CardBackground.svg') }}" alt="" aria-hidden="true">
+                    <picture class="card-bg" aria-hidden="true">
+                        <source srcset="{{ url_for('static', filename='img/CardBackgroundVertical.svg') }}" media="(max-width: 900px), (max-aspect-ratio: 3/4)">
+                        <img src="{{ url_for('static', filename='img/CardBackground.svg') }}" alt="">
+                    </picture>
 
                     <p class="counter">03/03</p>
 

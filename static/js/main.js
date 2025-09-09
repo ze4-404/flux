@@ -176,6 +176,42 @@
 		}
 	});
 
+    let touchActive = false;
+    let touchLocked = false;
+    let tStartY = 0;
+    let tStartX = 0;
+
+    function onTouchStart(e){
+        if(isAnimating) return;
+        if(e.touches.length !== 1) return;
+        touchActive = true;
+        touchLocked = false;
+        tStartY = e.touches[0].clientY;
+        tStartX = e.touches[0].clientX;
+    }
+
+    function onTouchMove(e){
+        if(!touchActive || touchLocked) return;
+        if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const y = e.touches[0].clientY;
+        const x = e.touches[0].clientX;
+        const dy = tStartY - y;
+        const dx = Math.abs(x - tStartX);
+        if(Math.abs(dy) < 24 || dx > 48) return;
+        e.preventDefault();
+        touchLocked = true;
+        snapBy(dy);
+    }
+
+    function onTouchEnd(){
+        touchActive = false;
+        touchLocked = false;
+    }
+
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
 
     function mostlyVisible(el) {
         const r = el.getBoundingClientRect();
